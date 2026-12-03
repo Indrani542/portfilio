@@ -104,8 +104,8 @@ export default function Hero() {
               src={portraitImg}
               alt={personalInfo.fullName}
               className="hero-portrait-img"
-              width={783}
-              height={1024}
+              width={700}
+              height={842}
             />
           </div>
         </div>
