@@ -99,14 +99,15 @@ export default function Hero() {
         </div>
 
         <div className="hero-visual-wrap">
-          <div className="hero-ring-backdrop" aria-hidden="true" />
-          <img
-            src={portraitImg}
-            alt={personalInfo.fullName}
-            className="hero-portrait-img"
-            width={783}
-            height={1024}
-          />
+          <div className="hero-portrait-circle">
+            <img
+              src={portraitImg}
+              alt={personalInfo.fullName}
+              className="hero-portrait-img"
+              width={783}
+              height={1024}
+            />
+          </div>
         </div>
       </div>
     </section>
