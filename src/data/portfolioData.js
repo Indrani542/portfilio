@@ -10,7 +10,7 @@ export const personalInfo = {
     'Front-End & UI Designer',
     'B.Tech CSE (AI & ML) Student',
   ],
-  roleBadge: 'Final-Year B.Tech CSE (AI & ML) Student • Python & Front-End Developer',
+  roleBadge: 'Final-Year B.Tech CSE (AI & ML) Student • Python, SQL & Front-End Developer',
   heroSummary:
     'Enthusiastic AIML engineering student at CMR University passionate about Artificial Intelligence, Machine Learning, Python programming, and building responsive, interactive web applications.',
   objective:
@@ -84,6 +84,12 @@ export const skillProficiencies = [
     level: 90,
   },
   {
+    name: 'SQL',
+    category: 'Database Querying & Data Handling',
+    group: 'tools',
+    level: 85,
+  },
+  {
     name: 'Machine Learning',
     category: 'AI & Predictive Modeling',
     group: 'ai-ml',
@@ -114,8 +120,14 @@ export const skillProficiencies = [
     level: 82,
   },
   {
-    name: 'SQL & Excel',
-    category: 'Data Querying & Analysis',
+    name: 'Interactive Web Applications',
+    category: 'UI Design & Implementation',
+    group: 'web',
+    level: 84,
+  },
+  {
+    name: 'Excel',
+    category: 'Data Analysis & Spreadsheets',
     group: 'tools',
     level: 82,
   },
@@ -127,15 +139,15 @@ export const skillProficiencies = [
   },
   {
     name: 'Problem Solving & Leadership',
-    category: 'Soft Skills & Presentation',
+    category: 'Core Strengths',
     group: 'tools',
     level: 88,
   },
   {
-    name: 'Interactive Web Technologies',
-    category: 'UI Design & Implementation',
-    group: 'web',
-    level: 84,
+    name: 'Presentation',
+    category: 'Communication & Collaboration',
+    group: 'tools',
+    level: 85,
   },
 ];
 
