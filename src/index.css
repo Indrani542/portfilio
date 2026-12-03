@@ -1440,9 +1440,32 @@ textarea:focus-visible {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
   background-color: var(--accent-light);
+  border: 1px solid var(--accent-border);
   color: var(--accent-hover);
   font-size: 0.86rem;
   font-weight: 600;
+}
+
+.form-feedback.is-error {
+  background-color: #fdf2f2;
+  border-color: #f5c2c2;
+  color: #9b2c2c;
+}
+
+.btn:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spin-icon {
+  animation: spinRotate 0.9s linear infinite;
+}
+
+@keyframes spinRotate {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Footer */

@@ -1,6 +1,18 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, Send, Copy, Check } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
+  Send,
+  Copy,
+  Check,
+  Loader2,
+} from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${personalInfo.email}`;
 
 export default function Contact() {
   const [formState, setFormState] = useState({
@@ -8,8 +20,10 @@ export default function Contact() {
     email: '',
     subject: '',
     message: '',
+    _honey: '',
   });
-  const [statusMessage, setStatusMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState(null);
   const [copied, setCopied] = useState(false);
 
   const handleChange = (e) => {
@@ -23,20 +37,61 @@ export default function Contact() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      setStatusMessage(`Email: ${personalInfo.email}`);
+      setFeedback({ type: 'success', text: `Email: ${personalInfo.email}` });
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      formState.subject.trim() || `Portfolio Inquiry from ${formState.name.trim()}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formState.name.trim()}\nEmail: ${formState.email.trim()}\n\n${formState.message.trim()}`
-    );
-    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
-    setStatusMessage('Opening your email client with your pre-filled message.');
+    if (formState._honey) return;
+
+    setSubmitting(true);
+    setFeedback(null);
+
+    try {
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formState.name.trim(),
+          email: formState.email.trim(),
+          _replyto: formState.email.trim(),
+          _subject:
+            formState.subject.trim() ||
+            `Portfolio Inquiry from ${formState.name.trim()}`,
+          message: formState.message.trim(),
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success === 'false') {
+        throw new Error(data.message || 'Unable to submit form right now.');
+      }
+
+      setFeedback({
+        type: 'success',
+        text: `Message sent successfully to ${personalInfo.email}!`,
+      });
+      setFormState({
+        name: '',
+        email: '',
+        subject: '',
+        message: '',
+        _honey: '',
+      });
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: `${err.message || 'Could not send message.'} You can also email directly at ${personalInfo.email}.`,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -48,8 +103,8 @@ export default function Contact() {
             Let&apos;s <span>Connect</span>
           </h2>
           <p className="section-subtitle">
-            Open to AI/ML, Python, and Web Development internships, entry-level opportunities, and
-            collaborative projects.
+            Open to AI/ML, Python, SQL, and Web Development internships, entry-level opportunities,
+            and collaborative projects.
           </p>
         </div>
 
@@ -118,6 +173,17 @@ export default function Contact() {
 
           <div className="contact-form-card">
             <form onSubmit={handleSubmit}>
+              <input
+                type="text"
+                name="_honey"
+                value={formState._honey}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                style={{ display: 'none' }}
+                aria-hidden="true"
+              />
+
               <div className="form-grid">
                 <div className="form-group">
                   <label htmlFor="contact-name">Your Name</label>
@@ -130,6 +196,7 @@ export default function Contact() {
                     className="form-control"
                     value={formState.name}
                     onChange={handleChange}
+                    disabled={submitting}
                   />
                 </div>
                 <div className="form-group">
@@ -143,6 +210,7 @@ export default function Contact() {
                     className="form-control"
                     value={formState.email}
                     onChange={handleChange}
+                    disabled={submitting}
                   />
                 </div>
               </div>
@@ -157,6 +225,7 @@ export default function Contact() {
                   className="form-control"
                   value={formState.subject}
                   onChange={handleChange}
+                  disabled={submitting}
                 />
               </div>
 
@@ -171,13 +240,14 @@ export default function Contact() {
                   className="form-control"
                   value={formState.message}
                   onChange={handleChange}
+                  disabled={submitting}
                 />
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-                <button type="submit" className="btn btn-primary">
-                  <Send size={15} />
-                  <span>Send Message</span>
+                <button type="submit" className="btn btn-primary" disabled={submitting}>
+                  {submitting ? <Loader2 size={15} className="spin-icon" /> : <Send size={15} />}
+                  <span>{submitting ? 'Sending...' : 'Send Message'}</span>
                 </button>
                 <button type="button" className="btn btn-outline" onClick={handleCopyEmail}>
                   {copied ? <Check size={15} /> : <Copy size={15} />}
@@ -185,9 +255,12 @@ export default function Contact() {
                 </button>
               </div>
 
-              {statusMessage && (
-                <p className="form-feedback" role="status">
-                  {statusMessage}
+              {feedback && (
+                <p
+                  className={`form-feedback ${feedback.type === 'error' ? 'is-error' : ''}`}
+                  role="status"
+                >
+                  {feedback.text}
                 </p>
               )}
             </form>
