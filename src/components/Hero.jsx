@@ -1,7 +1,42 @@
+import { useEffect, useState } from 'react';
 import { Github, Linkedin, Mail, MapPin, GraduationCap, Code2, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Hero() {
+  const roles = personalInfo.dynamicRoles;
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState(roles[0]);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setDisplayedText(roles[0]);
+      return;
+    }
+
+    const currentRole = roles[roleIndex];
+    let timeoutId;
+
+    if (!isDeleting && displayedText === currentRole) {
+      timeoutId = setTimeout(() => setIsDeleting(true), 1800);
+    } else if (isDeleting && displayedText === '') {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+    } else {
+      const nextLength = isDeleting ? displayedText.length - 1 : displayedText.length + 1;
+      const delay = isDeleting ? 42 : 75;
+      timeoutId = setTimeout(() => {
+        setDisplayedText(currentRole.slice(0, nextLength));
+      }, delay);
+    }
+
+    return () => clearTimeout(timeoutId);
+  }, [displayedText, isDeleting, roleIndex, roles]);
+
   return (
     <section id="home" className="hero">
       <span className="hero-decor-ring-sm" aria-hidden="true" />
@@ -18,7 +53,12 @@ export default function Hero() {
             Hello, I&apos;m <span>{personalInfo.shortName}</span>
           </h1>
 
-          <h2 className="hero-role">{personalInfo.roleHeading}</h2>
+          <h2 className="hero-role" aria-label={roles[roleIndex]}>
+            <span className="hero-role-text">{displayedText}</span>
+            <span className="typing-cursor" aria-hidden="true">
+              |
+            </span>
+          </h2>
 
           <p className="hero-description">{personalInfo.heroSummary}</p>
 

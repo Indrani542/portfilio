@@ -5,6 +5,12 @@ export const personalInfo = {
   fullName: 'Gangi Reddy Gari Venkata Indra Reddy',
   resumeName: 'G VENKATA INDRA REDDY',
   roleHeading: 'AIML & Web Developer',
+  dynamicRoles: [
+    'AIML & Web Developer',
+    'Python & Flask Developer',
+    'Front-End & UI Designer',
+    'B.Tech CSE (AI & ML) Student',
+  ],
   roleBadge: 'Final-Year B.Tech CSE (AI & ML) Student • Python & Front-End Developer',
   heroSummary:
     'Enthusiastic AIML engineering student at CMR University passionate about Artificial Intelligence, Machine Learning, Python programming, and building responsive, interactive web applications.',
