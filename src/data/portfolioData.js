@@ -1,5 +1,4 @@
 export const personalInfo = {
-  monogram: 'IVR',
   firstName: 'Indra',
   shortName: 'Venkata Indra Reddy',
   fullName: 'Gangi Reddy Gari Venkata Indra Reddy',

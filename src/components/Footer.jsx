@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="footer-top">
           <div>
             <div className="footer-brand">
-              IV<span>R</span> — {personalInfo.resumeName}
+              Indra<span>.</span> — {personalInfo.resumeName}
             </div>
             <p className="footer-sub">
               {personalInfo.roleBadge} • {personalInfo.location}

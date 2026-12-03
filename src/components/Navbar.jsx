@@ -21,7 +21,7 @@ export default function Navbar({ activeSection }) {
       <div className="container navbar-inner">
         <a href="#home" className="brand-logo" aria-label={personalInfo.fullName}>
           <span className="brand-logo-mark">
-            IV<span className="brand-logo-accent">R</span>
+            Indra<span className="brand-logo-accent">.</span>
           </span>
         </a>
 

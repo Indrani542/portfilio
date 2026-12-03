@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Github, Linkedin, Mail, MapPin, GraduationCap, Code2, Sparkles } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, GraduationCap, Code2, Sparkles, Terminal } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Hero() {
@@ -102,7 +102,7 @@ export default function Hero() {
           <div className="hero-profile-card">
             <div className="hero-avatar-header">
               <div className="hero-monogram-badge" aria-hidden="true">
-                {personalInfo.monogram}
+                <Terminal size={26} />
               </div>
               <div>
                 <h3 className="hero-card-name">{personalInfo.resumeName}</h3>
