@@ -67,7 +67,7 @@ export default function Skills() {
               <button
                 key={area.id}
                 type="button"
-                className={`card focus-card-btn ${isSelected ? 'is-selected' : ''}`}
+                className={`card focus-card-btn focus-tone-${area.id} ${isSelected ? 'is-selected' : ''}`}
                 onClick={() => handleTabChange(isSelected ? 'all' : area.filterKey)}
               >
                 <div className="focus-card-body">

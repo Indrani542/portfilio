@@ -697,6 +697,11 @@ textarea:focus-visible {
 }
 
 .focus-card-btn {
+  --card-accent: #3a7880;
+  --card-accent-dark: #285a61;
+  --card-tint: #eef7f8;
+  --card-pill-bg: #e1f1f3;
+  --card-pill-text: #22545b;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -705,6 +710,40 @@ textarea:focus-visible {
   height: 100%;
   position: relative;
   overflow: hidden;
+  background: linear-gradient(180deg, var(--card-tint) 0%, #ffffff 55%);
+  border-color: color-mix(in srgb, var(--card-accent) 22%, #dce8ea);
+}
+
+.focus-tone-ai-ml {
+  --card-accent: #3a7880;
+  --card-accent-dark: #265960;
+  --card-tint: #ebf6f7;
+  --card-pill-bg: #dff0f2;
+  --card-pill-text: #215259;
+}
+
+.focus-tone-web-frontend {
+  --card-accent: #2c6f91;
+  --card-accent-dark: #1d506b;
+  --card-tint: #ecf5fa;
+  --card-pill-bg: #dfeef6;
+  --card-pill-text: #1c4d66;
+}
+
+.focus-tone-python-dev {
+  --card-accent: #2b7d6f;
+  --card-accent-dark: #1c5c51;
+  --card-tint: #ebf7f4;
+  --card-pill-bg: #ddf0eb;
+  --card-pill-text: #1a584d;
+}
+
+.focus-tone-data-tools {
+  --card-accent: #426482;
+  --card-accent-dark: #2c465e;
+  --card-tint: #eef3f8;
+  --card-pill-bg: #e1eaf2;
+  --card-pill-text: #28435b;
 }
 
 .focus-card-btn::before {
@@ -713,20 +752,43 @@ textarea:focus-visible {
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent), #62a5ad);
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  height: 4px;
+  background: linear-gradient(90deg, var(--card-accent), var(--card-accent-dark));
+  opacity: 0.78;
+  transition: opacity 0.25s ease, height 0.25s ease;
+}
+
+.focus-card-btn:hover,
+.focus-card-btn.is-selected {
+  border-color: var(--card-accent);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--card-accent) 18%, transparent);
 }
 
 .focus-card-btn:hover::before,
 .focus-card-btn.is-selected::before {
   opacity: 1;
+  height: 5px;
 }
 
-.focus-card-btn.is-selected {
-  border-color: var(--accent);
-  box-shadow: 0 12px 28px rgba(58, 120, 128, 0.14);
+.focus-card-btn .icon-box {
+  background: linear-gradient(135deg, var(--card-accent) 0%, var(--card-accent-dark) 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--card-accent) 28%, transparent);
+  transition: transform 0.25s ease;
+}
+
+.focus-card-btn:hover .icon-box {
+  transform: scale(1.06);
+}
+
+.focus-card-btn .card-title {
+  color: var(--text-primary);
+}
+
+.focus-card-btn .tag-chip {
+  background-color: var(--card-pill-bg);
+  color: var(--card-pill-text);
+  border-color: color-mix(in srgb, var(--card-accent) 20%, transparent);
 }
 
 .focus-card-body {
