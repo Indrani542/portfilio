@@ -317,7 +317,7 @@ textarea:focus-visible {
   position: relative;
   overflow: hidden;
   background: radial-gradient(circle at 75% 45%, #edf5f6 0%, var(--bg-hero) 52%, var(--bg-hero-end) 100%);
-  padding: clamp(3rem, 5.5vw, 4.75rem) 0 0;
+  padding: clamp(3.25rem, 6vw, 5.25rem) 0;
 }
 
 .hero-decor-ring-sm {
@@ -347,12 +347,12 @@ textarea:focus-visible {
   z-index: 2;
   display: grid;
   grid-template-columns: 1.12fr 0.88fr;
-  align-items: end;
+  align-items: center;
   gap: clamp(2rem, 4.5vw, 3.5rem);
 }
 
 .hero-content {
-  padding-bottom: clamp(3.25rem, 6vw, 5rem);
+  padding-bottom: 0;
 }
 
 .hero-pill {
@@ -461,21 +461,20 @@ textarea:focus-visible {
 .hero-visual-wrap {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  align-self: end;
-  min-height: clamp(340px, 38vw, 480px);
+  padding: 0.75rem 0;
 }
 
 .hero-ring-backdrop {
   position: absolute;
-  top: 52%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(270px, 32vw, 410px);
-  height: clamp(270px, 32vw, 410px);
+  width: clamp(270px, 31vw, 390px);
+  height: clamp(270px, 31vw, 390px);
   border-radius: 50%;
-  border: clamp(18px, 2.4vw, 28px) solid rgba(255, 255, 255, 0.62);
+  border: clamp(18px, 2.3vw, 26px) solid rgba(255, 255, 255, 0.65);
   pointer-events: none;
 }
 
@@ -484,10 +483,12 @@ textarea:focus-visible {
   z-index: 2;
   width: auto;
   max-width: 100%;
-  height: clamp(340px, 39vw, 490px);
+  height: clamp(310px, 34vw, 430px);
   object-fit: contain;
-  object-position: bottom center;
+  object-position: center;
   filter: drop-shadow(0 16px 32px rgba(24, 43, 46, 0.14));
+  -webkit-mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 84%, transparent 100%);
   user-select: none;
 }
 
@@ -1519,15 +1520,11 @@ textarea:focus-visible {
   .contact-grid {
     grid-template-columns: 1fr;
   }
-  .hero-content {
-    padding-bottom: 0;
-  }
   .hero-visual-wrap {
-    margin-top: 0.5rem;
-    min-height: 320px;
+    margin-top: 0.75rem;
   }
   .hero-portrait-img {
-    height: clamp(300px, 68vw, 400px);
+    height: clamp(280px, 62vw, 370px);
   }
 }
 
