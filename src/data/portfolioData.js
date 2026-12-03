@@ -127,6 +127,7 @@ export const projects = [
       'AI-based recommendations and actionable waste reduction tips',
     ],
     technologies: ['Python', 'Flask', 'Modern UI', 'AI Recommendations', 'Dashboard'],
+    liveUrl: 'https://food-waste-agent.onrender.com/',
     githubUrl: 'https://github.com/Indrani542',
   },
   {
@@ -141,6 +142,7 @@ export const projects = [
       'Quantitative performance validation using Scikit-learn',
     ],
     technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'ML Evaluation'],
+    liveUrl: 'https://wine-quality-prediction-ochre.vercel.app/',
     githubUrl: 'https://github.com/Indrani542',
   },
 ];

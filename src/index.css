@@ -899,6 +899,18 @@ textarea:focus-visible {
   gap: 1rem;
 }
 
+.project-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.project-action-btn {
+  padding: 0.58rem 1.05rem;
+  font-size: 0.78rem;
+}
+
 .project-link {
   display: inline-flex;
   align-items: center;

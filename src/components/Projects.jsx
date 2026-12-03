@@ -1,4 +1,4 @@
-import { FolderGit2, ExternalLink } from 'lucide-react';
+import { FolderGit2, ExternalLink, Github } from 'lucide-react';
 import { projects } from '../data/portfolioData';
 
 export default function Projects() {
@@ -45,15 +45,28 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-link"
-                >
-                  <span>View GitHub Profile</span>
-                  <ExternalLink size={15} />
-                </a>
+                <div className="project-links-row">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary project-action-btn"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  )}
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline project-action-btn"
+                  >
+                    <Github size={14} />
+                    <span>GitHub</span>
+                  </a>
+                </div>
               </div>
             </article>
           ))}
