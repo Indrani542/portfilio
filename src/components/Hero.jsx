@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Github, Linkedin, Mail, MapPin, GraduationCap, Code2, Sparkles, Terminal } from 'lucide-react';
+import { Github, Linkedin, Mail, Sparkles } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import portraitImg from '../assets/indra-portrait.png';
 
 export default function Hero() {
   const roles = personalInfo.dynamicRoles;
@@ -43,7 +44,7 @@ export default function Hero() {
       <span className="hero-decor-dot" aria-hidden="true" />
 
       <div className="container hero-grid">
-        <div>
+        <div className="hero-content">
           <div className="hero-pill">
             <Sparkles size={14} />
             <span>{personalInfo.roleBadge}</span>
@@ -99,46 +100,13 @@ export default function Hero() {
 
         <div className="hero-visual-wrap">
           <div className="hero-ring-backdrop" aria-hidden="true" />
-          <div className="hero-profile-card">
-            <div className="hero-avatar-header">
-              <div className="hero-monogram-badge" aria-hidden="true">
-                <Terminal size={26} />
-              </div>
-              <div>
-                <h3 className="hero-card-name">{personalInfo.resumeName}</h3>
-                <p className="hero-card-sub">B.Tech CSE (AI &amp; ML)</p>
-              </div>
-            </div>
-
-            <div className="hero-card-meta-list">
-              <div className="hero-card-meta-item">
-                <span className="hero-card-meta-icon">
-                  <GraduationCap size={16} />
-                </span>
-                <span>CMR University (2023 – 2027)</span>
-              </div>
-              <div className="hero-card-meta-item">
-                <span className="hero-card-meta-icon">
-                  <Code2 size={16} />
-                </span>
-                <span>Python, ML, Flask &amp; Front-End UI</span>
-              </div>
-              <div className="hero-card-meta-item">
-                <span className="hero-card-meta-icon">
-                  <MapPin size={16} />
-                </span>
-                <span>{personalInfo.location}</span>
-              </div>
-            </div>
-
-            <div className="hero-card-tags">
-              <span className="tag-chip">Python</span>
-              <span className="tag-chip">Machine Learning</span>
-              <span className="tag-chip">Flask</span>
-              <span className="tag-chip">Front-End Design</span>
-              <span className="tag-chip">SQL</span>
-            </div>
-          </div>
+          <img
+            src={portraitImg}
+            alt={personalInfo.fullName}
+            className="hero-portrait-img"
+            width={783}
+            height={1024}
+          />
         </div>
       </div>
     </section>

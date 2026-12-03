@@ -317,7 +317,7 @@ textarea:focus-visible {
   position: relative;
   overflow: hidden;
   background: radial-gradient(circle at 75% 45%, #edf5f6 0%, var(--bg-hero) 52%, var(--bg-hero-end) 100%);
-  padding: clamp(3.5rem, 6.5vw, 5.5rem) 0 clamp(3.5rem, 7vw, 5.75rem);
+  padding: clamp(3rem, 5.5vw, 4.75rem) 0 0;
 }
 
 .hero-decor-ring-sm {
@@ -346,9 +346,13 @@ textarea:focus-visible {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: clamp(2.25rem, 5vw, 4rem);
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: end;
+  gap: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.hero-content {
+  padding-bottom: clamp(3.25rem, 6vw, 5rem);
 }
 
 .hero-pill {
@@ -453,120 +457,38 @@ textarea:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Right Hero Visual Frame (MDF Signature Translucent Ring Motif) */
+/* Right Hero Portrait (MDF Signature Translucent Ring Motif) */
 .hero-visual-wrap {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 1rem 0;
+  align-self: end;
+  min-height: clamp(340px, 38vw, 480px);
 }
 
 .hero-ring-backdrop {
   position: absolute;
-  width: clamp(280px, 34vw, 410px);
-  height: clamp(280px, 34vw, 410px);
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(270px, 32vw, 410px);
+  height: clamp(270px, 32vw, 410px);
   border-radius: 50%;
-  border: clamp(18px, 2.4vw, 28px) solid rgba(255, 255, 255, 0.56);
+  border: clamp(18px, 2.4vw, 28px) solid rgba(255, 255, 255, 0.62);
   pointer-events: none;
 }
 
-.hero-profile-card {
+.hero-portrait-img {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 365px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  box-shadow: 0 22px 48px rgba(24, 43, 46, 0.11);
-}
-
-.hero-avatar-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-bottom: 1.15rem;
-  margin-bottom: 1.15rem;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.hero-monogram-badge {
-  width: 62px;
-  height: 62px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--accent) 0%, #27585f 100%);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-  box-shadow: 0 8px 18px rgba(58, 120, 128, 0.25);
-}
-
-.hero-card-name {
-  margin: 0 0 0.2rem;
-  font-family: var(--font-serif);
-  font-size: 1.12rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.hero-card-sub {
-  margin: 0;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.hero-card-meta-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.72rem;
-  margin-bottom: 1.25rem;
-}
-
-.hero-card-meta-item {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-}
-
-.hero-card-meta-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background-color: var(--accent-light);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.hero-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.tag-chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.32rem 0.72rem;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  background-color: var(--accent-light);
-  color: var(--accent-hover);
-  border: 1px solid rgba(58, 120, 128, 0.14);
+  width: auto;
+  max-width: 100%;
+  height: clamp(340px, 39vw, 490px);
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 16px 32px rgba(24, 43, 46, 0.14));
+  user-select: none;
 }
 
 /* About Section */
@@ -932,6 +854,18 @@ textarea:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background-color: var(--accent-light);
+  color: var(--accent-hover);
+  border: 1px solid rgba(58, 120, 128, 0.14);
 }
 
 /* Interactive Skill Proficiency Showcase */
@@ -1585,8 +1519,15 @@ textarea:focus-visible {
   .contact-grid {
     grid-template-columns: 1fr;
   }
+  .hero-content {
+    padding-bottom: 0;
+  }
   .hero-visual-wrap {
     margin-top: 0.5rem;
+    min-height: 320px;
+  }
+  .hero-portrait-img {
+    height: clamp(300px, 68vw, 400px);
   }
 }
 
