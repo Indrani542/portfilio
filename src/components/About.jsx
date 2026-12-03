@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail, Cpu, Layout, User, GraduationCap, MapPin, Phone } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 export default function About() {
@@ -25,13 +25,19 @@ export default function About() {
             </p>
 
             <div className="about-highlights">
-              <div className="about-highlight-box">
+              <div className="about-highlight-box about-tone-teal">
+                <div className="about-highlight-icon">
+                  <Cpu size={20} />
+                </div>
                 <h3 className="about-highlight-title">AI &amp; Python Focus</h3>
                 <p className="about-highlight-desc">
                   Data preprocessing, predictive modeling, and Flask-based intelligent web tools.
                 </p>
               </div>
-              <div className="about-highlight-box">
+              <div className="about-highlight-box about-tone-ocean">
+                <div className="about-highlight-icon">
+                  <Layout size={20} />
+                </div>
                 <h3 className="about-highlight-title">Front-End &amp; Collaboration</h3>
                 <p className="about-highlight-desc">
                   Responsive interfaces, structured problem solving, leadership, and presentation.
@@ -41,31 +47,62 @@ export default function About() {
           </div>
 
           <aside className="info-card" aria-label="Personal details">
-            <h3 className="info-card-title">Profile Snapshot</h3>
+            <div className="info-card-header">
+              <h3 className="info-card-title">Profile Snapshot</h3>
+              <span className="info-card-badge">Open to Opportunities</span>
+            </div>
+
             <div className="info-list">
               <div className="info-row">
-                <span className="info-label">Full Name</span>
-                <span className="info-value">{personalInfo.fullName}</span>
-              </div>
-              <div className="info-row">
-                <span className="info-label">Degree</span>
-                <span className="info-value">Bachelor of Computer Science [AIML], CMR University</span>
-              </div>
-              <div className="info-row">
-                <span className="info-label">Location</span>
-                <span className="info-value">{personalInfo.location}</span>
-              </div>
-              <div className="info-row">
-                <span className="info-label">Email</span>
-                <span className="info-value">
-                  <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
+                <span className="info-row-icon">
+                  <User size={16} />
                 </span>
+                <div className="info-row-content">
+                  <span className="info-label">Full Name</span>
+                  <span className="info-value">{personalInfo.fullName}</span>
+                </div>
               </div>
               <div className="info-row">
-                <span className="info-label">Phone</span>
-                <span className="info-value">
-                  <a href="tel:+919390672798">{personalInfo.phone}</a>
+                <span className="info-row-icon">
+                  <GraduationCap size={16} />
                 </span>
+                <div className="info-row-content">
+                  <span className="info-label">Degree</span>
+                  <span className="info-value">
+                    Bachelor of Computer Science [AIML], CMR University
+                  </span>
+                </div>
+              </div>
+              <div className="info-row">
+                <span className="info-row-icon">
+                  <MapPin size={16} />
+                </span>
+                <div className="info-row-content">
+                  <span className="info-label">Location</span>
+                  <span className="info-value">{personalInfo.location}</span>
+                </div>
+              </div>
+              <div className="info-row">
+                <span className="info-row-icon">
+                  <Mail size={16} />
+                </span>
+                <div className="info-row-content">
+                  <span className="info-label">Email</span>
+                  <span className="info-value">
+                    <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
+                  </span>
+                </div>
+              </div>
+              <div className="info-row">
+                <span className="info-row-icon">
+                  <Phone size={16} />
+                </span>
+                <div className="info-row-content">
+                  <span className="info-label">Phone</span>
+                  <span className="info-value">
+                    <a href="tel:+919390672798">{personalInfo.phone}</a>
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -74,22 +111,25 @@ export default function About() {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline"
+                className="btn btn-outline info-action-btn"
               >
-                <Github size={16} />
+                <Github size={15} />
                 <span>GitHub</span>
               </a>
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-primary"
+                className="btn btn-primary info-action-btn"
               >
-                <Linkedin size={16} />
+                <Linkedin size={15} />
                 <span>LinkedIn</span>
               </a>
-              <a href={`mailto:${personalInfo.email}`} className="btn btn-outline">
-                <Mail size={16} />
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="btn btn-outline info-action-btn"
+              >
+                <Mail size={15} />
                 <span>Email</span>
               </a>
             </div>
