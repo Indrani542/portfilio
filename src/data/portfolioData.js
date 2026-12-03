@@ -41,6 +41,7 @@ export const focusAreas = [
     description:
       'Developing predictive models, performing data preprocessing, and evaluating ML workflows using Python, Pandas, NumPy, and Scikit-learn.',
     tags: ['Scikit-learn', 'Pandas', 'NumPy'],
+    filterKey: 'ai-ml',
   },
   {
     id: 'web-frontend',
@@ -48,6 +49,7 @@ export const focusAreas = [
     description:
       'Designing interactive web applications and responsive user interfaces backed by hands-on internship training and modern UI practices.',
     tags: ['Front-End UI', 'Responsive Design', 'Flask'],
+    filterKey: 'web',
   },
   {
     id: 'python-dev',
@@ -55,6 +57,7 @@ export const focusAreas = [
     description:
       'Building practical Python applications and AI-powered tools with clean logic, problem-solving discipline, and software development fundamentals.',
     tags: ['Python', 'Flask', 'Problem Solving'],
+    filterKey: 'ai-ml',
   },
   {
     id: 'data-tools',
@@ -62,29 +65,77 @@ export const focusAreas = [
     description:
       'Querying structured data with SQL, analyzing datasets in Excel, and collaborating smoothly using GitHub and VS Code.',
     tags: ['SQL', 'Excel', 'GitHub'],
+    filterKey: 'tools',
   },
 ];
 
-export const skillCategories = [
+export const skillFilterTabs = [
+  { id: 'all', label: 'All Skills' },
+  { id: 'ai-ml', label: 'Python & AI/ML' },
+  { id: 'web', label: 'Web & Front-End' },
+  { id: 'tools', label: 'Data, Tools & Soft Skills' },
+];
+
+export const skillProficiencies = [
   {
-    category: 'Programming Languages',
-    items: ['Python'],
+    name: 'Python',
+    category: 'Programming Language',
+    group: 'ai-ml',
+    level: 90,
   },
   {
-    category: 'Technical & ML Skills',
-    items: ['Machine Learning', 'SQL', 'Excel', 'Pandas', 'NumPy', 'Scikit-learn'],
+    name: 'Machine Learning',
+    category: 'AI & Predictive Modeling',
+    group: 'ai-ml',
+    level: 85,
   },
   {
-    category: 'Web & Application Development',
-    items: ['Python Flask', 'Front-End Design', 'Responsive UI', 'Interactive Web Apps'],
+    name: 'Front-End & Responsive UI',
+    category: 'Web Development',
+    group: 'web',
+    level: 86,
   },
   {
-    category: 'Tools & Collaboration',
-    items: ['GitHub', 'VS Code'],
+    name: 'Python Flask',
+    category: 'Web Application Framework',
+    group: 'web',
+    level: 82,
   },
   {
-    category: 'Soft Skills',
-    items: ['Problem Solving', 'Leadership', 'Presentation'],
+    name: 'Pandas & NumPy',
+    category: 'Data Preprocessing',
+    group: 'ai-ml',
+    level: 84,
+  },
+  {
+    name: 'Scikit-learn',
+    category: 'Model Training & Evaluation',
+    group: 'ai-ml',
+    level: 82,
+  },
+  {
+    name: 'SQL & Excel',
+    category: 'Data Querying & Analysis',
+    group: 'tools',
+    level: 82,
+  },
+  {
+    name: 'GitHub & VS Code',
+    category: 'Developer Workflow Tools',
+    group: 'tools',
+    level: 88,
+  },
+  {
+    name: 'Problem Solving & Leadership',
+    category: 'Soft Skills & Presentation',
+    group: 'tools',
+    level: 88,
+  },
+  {
+    name: 'Interactive Web Technologies',
+    category: 'UI Design & Implementation',
+    group: 'web',
+    level: 84,
   },
 ];
 
